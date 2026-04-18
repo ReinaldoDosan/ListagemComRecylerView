@@ -20,14 +20,18 @@ class ProdutoAdapter : RecyclerView.Adapter<ProdutoAdapter.ProdutoViewHolder>() 
     ): ProdutoViewHolder {
 
         val layoutInflater = LayoutInflater.from( parent.context )
-        val binding = ItemRvProdutoBinding.inflate( layoutInflater, parent, false )  // 4:19:36
+        val binding = ItemRvProdutoBinding.inflate( layoutInflater, parent, false )
         return ProdutoViewHolder( binding ) // estancionou a viewHolder agora precisa criar a view
     }
 
     override fun onBindViewHolder(
         holder: ProdutoViewHolder, position: Int // p0 = holder, p1 = position
     ) {
-        TODO("Not yet implemented")
+        val produto = produtos [position]
+        holder.binding.textTituloProduto.text = produto.titulo
+        holder.binding.textPrecoProduto.text = produto.preco
+        holder.binding.imgProduto.setImageResource(produto.imagem)
+
     }
 
     override fun getItemCount(): Int {
